@@ -43,6 +43,7 @@ Off-page implementation requiring account access or third-party contact (profile
 
 ## Measurement and next 90 days
 
+- The dated editorial calendar for 17 December 2026–18 March 2027 is in [`SEO-POST-SCHEDULE.md`](SEO-POST-SCHEDULE.md). It alternates evidence-led updates with a single conditional new-article slot; it does not schedule automatic publication.
 - **Baseline (week 1):** export Search Console queries/pages for the last 3 months; record branded vs non-branded clicks, impressions, CTR, average position and indexed canonical URLs. Record Google Business Profile visibility only if the profile exists and is eligible.
 - **Weeks 2–4:** review the refreshed landing pages and the strongest articles for legal accuracy and primary-source citations; check index coverage and redirects in Search Console.
 - **Weeks 5–8:** refresh the pages with impressions but weak CTR or positions 5–20. Add missing answers only where supported by law and sources. Pursue the eligible profile corrections and editorial citations above.
