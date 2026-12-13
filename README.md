@@ -25,3 +25,9 @@ The `dist/` folder is ready for Cloudflare Pages.
 2. Build command: `npm run build`
 3. Output directory: `dist`
 4. Add custom domain `criminaladvocate.in`.
+
+## Repository and deployment
+- **Source of truth:** `Rajendra-Criminal-Law-Firm/criminaladvocate.in` (moved from `lawyerchennai01/criminaladvocate.in` on 2026-12-13; GitHub redirects the old URL). `Rajendra-Criminal-Law-Firm/criminaladvocate-backup` is an empty placeholder repository and is not deployed.
+- **Hosting:** Cloudflare Pages project `criminaladvocate` (build `npm run build`, output `dist`, production branch `main`). Custom domains `criminaladvocate.in` and `www.criminaladvocate.in` are attached to that project.
+- **Workflow:** work on a branch, open a pull request, check the Cloudflare preview, then merge. Merging to `main` deploys to production.
+- **Generated content:** `scripts/migrate-wordpress.mjs`, `scripts/build-tag-map.mjs` and `scripts/build-recreated.mjs` regenerate site data and redirects; `scripts/check-links.mjs` checks the build.
