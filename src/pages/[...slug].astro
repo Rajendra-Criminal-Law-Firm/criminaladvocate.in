@@ -6,6 +6,35 @@ const hubFor = (t: string) => tagHubs[t.toLowerCase()];
 import { SITE, CATEGORIES, catUrl, catBySlug } from '../data/site';
 import { ITEMS, POSTS, NEWS, HUB_PATHS, START_GUIDES, CATEGORY_PINS, slugOf, enrich, categoryChain, itemCats, fmtDate, type Item } from '../data/content';
 
+// Search intent mapping for the firm's core service and trust pages. Keep claims factual
+// and avoid promotional superlatives in this regulated professional-services category.
+const CORE_PAGE_META: Record<string, { title: string; description: string }> = {
+  '/best-criminal-advocates-chennai/': {
+    title: 'Criminal Lawyers in Chennai | Rajendra Criminal Law Firm',
+    description: 'Information about Rajendra Criminal Law Firm, a Chennai criminal defence practice appearing before the Madras High Court and courts in Chennai. Explore bail, FIR, trial and appeal guides.',
+  },
+  '/quash-criminal-case/': {
+    title: 'Quashing a Criminal Case in India: Meaning and Process',
+    description: 'What quashing a criminal case means in India, which court can consider it, how it differs from discharge or acquittal, and what records may be relevant. General legal information.',
+  },
+  '/the-ultimate-guide-to-bail-in-chennai-2024-2025/': {
+    title: 'Bail in Chennai: Regular, Anticipatory and Default Bail Guide',
+    description: 'Understand regular bail, anticipatory bail and default bail in Chennai: the court process, key documents, timelines and how BNSS provisions apply. General legal information.',
+  },
+  '/legal-services/': {
+    title: 'Criminal Defence and Legal Services in Chennai',
+    description: 'Explore information on criminal defence, bail, arrest, FIR investigation, NDPS, cybercrime and financial offences in Chennai and before the Madras High Court.',
+  },
+  '/faq/': {
+    title: 'Criminal Law Questions: Bail, FIR and Arrest in India',
+    description: 'Answers to common questions about arrest, FIRs, bail, criminal trials and contacting Rajendra Criminal Law Firm in Chennai. General legal information only.',
+  },
+  '/about/': {
+    title: 'About Rajendra Criminal Law Firm | Chennai',
+    description: 'Learn about Rajendra Criminal Law Firm, its Chennai offices, court practice and the purpose and limits of the legal information published on this site.',
+  },
+};
+
 export function getStaticPaths() {
   const pages = ITEMS.map((item) => ({ params: { slug: slugOf(item.path) }, props: { kind: 'item', item } }));
   const cats = CATEGORIES.map((cat) => ({ params: { slug: `attorneys-lawyers-chennai/${cat.path}` }, props: { kind: 'category', cat } }));
@@ -41,29 +70,88 @@ if (kind === 'item' && item) {
   bodyHtml = e.html;
   toc = e.toc.length >= 4 ? e.toc : [];
   h1 = item.title;
-  title = item.seoTitle || item.title;
-  description = item.description;
+  title = CORE_PAGE_META[item.path]?.title || item.seoTitle || item.title;
+  description = CORE_PAGE_META[item.path]?.description || item.description;
+  if (item.path === '/best-criminal-advocates-chennai/') {
+    h1 = 'Criminal lawyers in Chennai: practice and court information';
+    bodyHtml = `
+      <p>Rajendra Criminal Law Firm is a criminal law practice based in Chennai. The firm’s stated court practice includes the Madras High Court and courts in Chennai. This page provides factual information about the practice and links to general legal guides; it is not a ranking or endorsement of any advocate.</p>
+      <h2>Criminal law topics covered on this site</h2>
+      <p>The site explains common criminal procedure and legal issues in plain language. Topics include arrest and custody, regular and anticipatory bail, FIR registration and investigation, quashing proceedings, criminal trials and appeals, NDPS matters, cybercrime and financial offences. The legal position and available procedure depend on the facts, applicable statute and stage of a case.</p>
+      <ul>
+        <li><a href="/the-ultimate-guide-to-bail-in-chennai-2024-2025/">Bail in Chennai: regular, anticipatory and default bail</a></li>
+        <li><a href="/your-rights-after-an-arrest-in-india-a-step-by-step-legal-guide/">Rights and procedure after arrest</a></li>
+        <li><a href="/quashing-of-fir-in-chennai-a-guide-to-section-482-crpc/">FIR quashing and the High Court process</a></li>
+        <li><a href="/attorneys-lawyers-chennai/drug-cases/">NDPS legal information</a></li>
+        <li><a href="/attorneys-lawyers-chennai/cyber-crime-law/">Cybercrime legal information</a></li>
+      </ul>
+      <h2>Courts and location</h2>
+      <p>The firm lists its practice in Chennai, including the Madras High Court and courts in Chennai. Its contact page lists the Mogappair West office and an additional address near the Madras High Court. Court jurisdiction, filing requirements and the appropriate forum vary by matter.</p>
+      <p>For verified address, telephone, email and appointment information, see the <a href="/contact/">firm contact page</a>. The website does not ask visitors to share confidential case details through its forms or messaging links.</p>
+      <h2>Common questions</h2>
+      <h3>What should I look for when choosing a criminal lawyer in Chennai?</h3>
+      <p>Check that the advocate is enrolled and in good standing, ask whether they handle the relevant type and stage of case, confirm the court and procedural steps involved, and request clear written information about fees and scope before proceeding.</p>
+      <h3>Can a criminal lawyer in Chennai appear before the Madras High Court?</h3>
+      <p>An advocate may appear in a matter before a court subject to applicable enrolment, procedural and case requirements. The appropriate court depends on the relief sought and the stage of the proceedings.</p>
+      <h3>Does this website provide legal advice?</h3>
+      <p>No. The articles are general legal information and may not reflect later changes or the facts of an individual case. They do not create an advocate–client relationship.</p>
+      <p><em>For general information only. This website is not an advertisement, solicitation or invitation to seek legal services. Please verify current law and procedure with a qualified advocate before acting.</em></p>
+    `;
+  }
+  if (item.path === '/quash-criminal-case/') {
+    h1 = 'Quashing a criminal case in India: meaning and process';
+    const quashFaq = [
+      { q: 'What does it mean to quash a criminal case?', a: 'Quashing means that a competent High Court uses its inherent jurisdiction to set aside an FIR or criminal proceeding in an appropriate case. It is an exceptional remedy and depends on the record and applicable legal test.' },
+      { q: 'Can every criminal case be quashed?', a: 'No. A request to quash is assessed on its own facts and the governing legal principles. The High Court does not ordinarily conduct a full trial or decide disputed evidence in a quashing petition.' },
+      { q: 'Is quashing the same as discharge or acquittal?', a: 'No. Quashing is a High Court remedy concerning the proceeding itself. Discharge and acquittal are distinct outcomes under criminal procedure and are considered by the trial court at different stages.' },
+    ];
+    const quashHtml = `
+      <p><strong>Quashing a criminal case</strong> means asking a High Court to use its inherent jurisdiction to set aside an FIR or a criminal proceeding in an appropriate case. It is an exceptional remedy, not a routine substitute for trial. The court considers the allegations, the record and the applicable legal principles; the result depends on the facts.</p>
+      <h2>What kinds of proceedings may be challenged?</h2>
+      <p>Depending on the case, a petition may concern an FIR, a complaint, a charge sheet or a proceeding before a criminal court. The appropriate remedy and forum depend on the stage of the case, the relief requested and the law that applies to the proceeding.</p>
+      <h2>How is quashing different from discharge or acquittal?</h2>
+      <ul>
+        <li><strong>Quashing:</strong> a High Court considers whether the proceeding should continue under its inherent jurisdiction.</li>
+        <li><strong>Discharge:</strong> a trial court considers whether the case should proceed to trial at the relevant procedural stage.</li>
+        <li><strong>Acquittal:</strong> a court records a finding of not guilty after considering the case at trial or another legally recognised stage.</li>
+      </ul>
+      <p>These remedies have different legal tests and timing. A petition to quash does not guarantee that a case will be stopped, and disputed evidence is generally assessed through the appropriate trial process.</p>
+      <h2>What information is usually relevant?</h2>
+      <p>A lawyer assessing possible remedies may need the FIR or complaint, the police report or charge sheet if filed, relevant court orders, notices and the current case status. The documents and issues that matter vary by case. Do not share confidential case papers through a public website.</p>
+      <h2>Criminal case and FIR quashing in Chennai</h2>
+      <p>For the Chennai and Madras High Court context, including the applicable statutory framework and procedural considerations, see our <a href="/quashing-of-fir-in-chennai-a-guide-to-section-482-crpc/">guide to FIR quashing in Chennai</a> and our <a href="/quashing-of-fir-bnss-section-528/">overview of quashing under BNSS Section 528</a>. Which provision and procedure apply may depend on when the proceeding began and its procedural history.</p>
+      <h2>Authoritative legal sources</h2>
+      <p>Read the current statute and relevant court decisions before relying on a general explanation. The official <a href="https://www.indiacode.nic.in/" rel="noopener nofollow">India Code portal</a> publishes central legislation. Case-specific legal advice requires review of the actual record by a qualified advocate.</p>
+      <h2>Frequently asked questions</h2>
+      ${quashFaq.map(({ q, a }) => `<h3>${q}</h3><p>${a}</p>`).join('')}
+      <p><em>This article is general legal information, not legal advice. It does not create an advocate–client relationship. Legal provisions and procedure may change; verify the current position before acting.</em></p>
+    `;
+    bodyHtml = quashHtml;
+    e = { html: quashHtml, toc: [], faq: quashFaq };
+    toc = [];
+    modified = '2026-12-13';
+  }
   published = item.date;
-  modified = item.modified;
+  modified = item.path === '/quash-criminal-case/' ? '2026-12-13' : item.modified;
   chips = itemCats(item);
   heroImg = item.image && !item.html.includes(item.image.src.replace(/\.webp$/, '')) ? item.image : null;
   const primary = catBySlug(item.primary ?? '') ?? chips[0];
   trail = [{ name: 'Home', href: '/' }];
   if (item.type === 'news') trail.push({ name: 'News', href: '/news/' });
   else if (item.type === 'post') categoryChain(primary).forEach((c) => trail.push({ name: c.name, href: catUrl(c) }));
-  trail.push({ name: item.title });
+  trail.push({ name: h1 });
   if (item.type !== 'page') {
     ogType = 'article';
     schema.push({
       '@type': item.type === 'news' ? 'NewsArticle' : 'BlogPosting',
       '@id': url + '#article',
-      headline: item.title.slice(0, 110),
+      headline: h1.slice(0, 110),
       description,
       datePublished: item.date,
-      dateModified: item.modified || item.date,
+      dateModified: modified || item.date,
       mainEntityOfPage: url,
       inLanguage: 'en-IN',
-      wordCount: item.words,
+      wordCount: bodyHtml.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length,
       author: { '@id': SITE.url + '/#legalservice' },
       publisher: { '@id': SITE.url + '/#legalservice' },
       image: SITE.url + (item.image?.src ?? SITE.logo),
