@@ -1,3 +1,4 @@
+import kheraReport from './pawan-khera-2026.json';
 import data from './content.json';
 import recreated from './recreated.json';
 import { catBySlug, catUrl, type Category } from './site';
@@ -13,6 +14,7 @@ export type Item = {
   cats: string[];
   primary: string | null;
   words: number;
+  citation?: string;
   html: string;
   image: { src: string; w?: number; h?: number; alt: string } | null;
   tags?: string[];
@@ -24,7 +26,7 @@ export type Item = {
 export const HANDMADE = new Set(['/', '/contact/', '/contact-us/']);
 // Articles recreated at the old tag URLs that earned search traffic (src/data/recreated/*.md -> recreated.json).
 export const RECREATED = recreated as unknown as Item[];
-export const ITEMS = [...(data.items as Item[]), ...RECREATED]
+export const ITEMS = [kheraReport as Item, ...(data.items as Item[]), ...RECREATED]
   .filter((i) => !HANDMADE.has(i.path))
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 export const POSTS = ITEMS.filter((i) => i.type === 'post');

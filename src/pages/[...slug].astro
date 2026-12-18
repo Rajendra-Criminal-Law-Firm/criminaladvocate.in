@@ -154,7 +154,10 @@ if (kind === 'item' && item) {
       wordCount: bodyHtml.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length,
       author: { '@id': SITE.url + '/#legalservice' },
       publisher: { '@id': SITE.url + '/#legalservice' },
-      image: SITE.url + (item.image?.src ?? SITE.logo),
+      ...(item.citation ? { citation: item.citation } : {}),
+      image: item.citation && item.image?.w && item.image.h
+        ? { '@type': 'ImageObject', url: SITE.url + item.image.src, width: item.image.w, height: item.image.h }
+        : SITE.url + (item.image?.src ?? SITE.logo),
       ...(item.tags?.length ? { keywords: item.tags.join(', ') } : {}),
       ...(primary && item.type === 'post' ? { articleSection: primary.name } : {}),
     });
