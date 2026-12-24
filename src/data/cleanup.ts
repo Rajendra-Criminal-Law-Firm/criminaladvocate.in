@@ -15,6 +15,10 @@ function cleanHtml(html: string, title: string) {
     html
       // promotional sign-off blocks ("call us 24/7", "free consultation") at the end of a page
       .replace(/<h5>\s*Qualified Legal Attorneys[\s\S]*Get Your First Consultation FREE![\s\S]*$/i, '')
+      // FAQ entries about fees and payment modes, and the old anticipatory bail provision
+      .replace(/<h6[^>]*>\s*(?:I Need a Quote|What Are the Payment Methods|How to Choose the Right Lawyer office)[\s\S]*?(?=<h6)/g, '')
+      .replace(/under Section 438 of the 1973 Code of Criminal Procedure\.\s*(?=Anticipatory bail may be granted)/g,
+        'under Section 482 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (formerly Section 438 of the Code of Criminal Procedure, 1973). ')
       // the other firm's sites, name and mail addresses
       .replace(new RegExp(`<li>(?:(?!<\\/li>)[\\s\\S])*?href="${OTHER_SITES}(?:(?!<\\/li>)[\\s\\S])*<\\/li>`, 'gi'), '')
       .replace(new RegExp(`<a\\b[^>]*href="${OTHER_SITES}[^"]*"[^>]*>([\\s\\S]*?)<\\/a>`, 'gi'), '$1')
