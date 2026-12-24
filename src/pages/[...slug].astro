@@ -11,19 +11,19 @@ import { ITEMS, POSTS, NEWS, HUB_PATHS, START_GUIDES, CATEGORY_PINS, slugOf, enr
 const CORE_PAGE_META: Record<string, { title: string; description: string }> = {
   '/best-criminal-advocates-chennai/': {
     title: 'Criminal Lawyers in Chennai | Rajendra Criminal Law Firm',
-    description: 'Information about Rajendra Criminal Law Firm, a Chennai criminal defence practice appearing before the Madras High Court and courts in Chennai. Explore bail, FIR, trial and appeal guides.',
+    description: 'Information about a Chennai criminal defence practice appearing before the Madras High Court, with bail, FIR, trial and appeal guides.',
   },
   '/quash-criminal-case/': {
     title: 'Quashing a Criminal Case in India: Meaning and Process',
-    description: 'What quashing a criminal case means in India, which court can consider it, how it differs from discharge or acquittal, and what records may be relevant. General legal information.',
+    description: 'What quashing a criminal case means in India, which court can consider it and how it differs from discharge or acquittal.',
   },
   '/the-ultimate-guide-to-bail-in-chennai-2024-2025/': {
     title: 'Bail in Chennai: Regular, Anticipatory and Default Bail Guide',
-    description: 'Understand regular bail, anticipatory bail and default bail in Chennai: the court process, key documents, timelines and how BNSS provisions apply. General legal information.',
+    description: 'Regular, anticipatory and default bail in Chennai: court process, key documents, timelines and how the BNSS applies.',
   },
   '/legal-services/': {
     title: 'Criminal Defence and Legal Services in Chennai',
-    description: 'Explore information on criminal defence, bail, arrest, FIR investigation, NDPS, cybercrime and financial offences in Chennai and before the Madras High Court.',
+    description: 'Information on criminal defence, bail, arrest, FIR investigation, NDPS, cybercrime and financial offences in Chennai.',
   },
   '/faq/': {
     title: 'Criminal Law Questions: Bail, FIR and Arrest in India',
@@ -180,7 +180,7 @@ if (kind === 'item' && item) {
 } else if (cat) {
   h1 = cat.name;
   title = `${cat.name}: Legal Guides & Information in Chennai`;
-  description = `Guides and legal information on ${cat.name} in Chennai and the Madras High Court from Rajendra Criminal Law Firm. General information, not legal advice.`;
+  description = `Legal guides on ${cat.name} in Chennai and the Madras High Court. General information, not legal advice.`;
   listing = POSTS.filter((p) => p.cats.includes(cat.slug));
   keyGuides = (CATEGORY_PINS[cat.slug] ?? []).map((p) => ITEMS.find((i) => i.path === p)).filter(Boolean) as Item[];
   subcats = CATEGORIES.filter((c) => c.parent === cat.slug);
@@ -230,6 +230,9 @@ const showCta = kind === 'category' || (item && (item.type !== 'page' || item.pa
           </nav>
         )}
         <div class="prose-legal" set:html={bodyHtml} />
+        {item.type !== 'page' && !/indiacode|sci\.gov\.in|hcmadras|egazette/.test(bodyHtml) && (
+          <p class="mt-8 text-sm text-ink/70">Verify the provisions discussed here against the official text on <a href="https://www.indiacode.nic.in/" rel="noopener" target="_blank" class="text-crimson underline">India Code</a> before relying on them.</p>
+        )}
 
         {isServices && (
           <div class="mt-12">
