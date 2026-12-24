@@ -51,30 +51,38 @@ function dropClaimSections(html: string): string {
   return out + html.slice(from);
 }
 
-// Pages that used "best lawyer" lines carry this once, as information rather than a hook for solicitation.
-const BEST_LINE = /\bbest\b(?:[ -](?:criminal|bail|defen[cs]e|divorce|family|cheque bounce|case|legal))*[ -](?:lawyers?|advocates?|attorneys?|law firm)/i;
-const BEST_NOTE =
-  '<p><strong>Are you looking for the best lawyer in Chennai?</strong> Under Bar Council of India rules, no lawyer can claim to be the best.</p>' +
-  '<p>Check that the advocate is enrolled with a Bar Council, handles your type of matter and court, and explains the terms of engagement clearly.</p>';
+// Where a page first called a lawyer "best", it asks the reader's question and answers it instead (once per page).
+const BEST_LINE = /\bbest\b(?:[\s\u00a0-]+(?:criminal|bail|defen[cs]e|divorce|family|cheque|bounce|case|legal|rated))*[\s\u00a0-]+(?:lawyers?|advocates?|attorneys?|law firm)/i;
+const MARK = /@@BEST(H[2-6])?@@/;
 
-function addBestNote(source: string, cleaned: string): string {
+function markBestLine(html: string): string {
+  const block = [...html.matchAll(/<(h[2-6]|p)\b[^>]*>[\s\S]*?<\/\1>/g)].find((m) => BEST_LINE.test(m[0].replace(/<[^>]+>/g, ' ')));
+  if (!block) return html;
+  const heading = block[1] !== 'p';
+  const after = block.index! + (heading ? block[0].length : 0);
+  return html.slice(0, block.index) + (heading ? `@@BEST${block[1].toUpperCase()}@@` : '@@BEST@@') + html.slice(after);
+}
+
+function placeBestNote(source: string, cleaned: string): string {
   if (!BEST_LINE.test(source.replace(/<[^>]+>/g, ' '))) return cleaned;
-  // take the place of a short "looking for / find the best lawyer" paragraph, else close the article with it
-  let placed = false;
-  const out = source.length
-    ? cleaned.replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S]){0,220}<\/p>/g, (p) => {
-        if (placed || !/\b(?:looking for|find|choose)\b[^.?!]{0,40}\b(?:lawyers?|advocates?|attorneys?)\b/i.test(p) || /href=/.test(p)) return p;
-        placed = true;
-        return BEST_NOTE;
-      })
-    : cleaned;
-  return placed ? out : out + BEST_NOTE;
+  const kind = /\bbest\b[\s\u00a0-]+(divorce|family)\b/i.exec(source)?.[1].toLowerCase() ?? 'criminal';
+  const question = `Are you searching for the best ${kind} lawyer in Chennai?`;
+  const answer =
+    '<p>No advocate can declare that they are the best, as per Bar Council of India norms. ' +
+    'Check that the advocate is enrolled with a Bar Council, handles your type of matter and court, and explains the terms of engagement clearly.</p>';
+  const note = (level?: string) => {
+    const tag = level?.toLowerCase();
+    return (tag ? `<${tag}>${question}</${tag}>` : `<p><strong>${question}</strong></p>`) + answer;
+  };
+  const found = MARK.exec(cleaned);
+  // the marked block can sit inside a removed claims section; then the note closes the article
+  return found ? cleaned.replace(MARK, note(found[1])) : cleaned + note();
 }
 
 /** Applies the rules to text only (never to tags or URLs). Sales headings become a neutral question. */
 export function neutralHtml(html: string): string {
   let used = false;
-  const cleaned = dropClaimSections(html)
+  const cleaned = dropClaimSections(markBestLine(html))
     .replace(/@? ?\b\d{2}% Success\b/gi, '')
     .replace(/<(h[2-6])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag: string, attrs: string, inner: string) => {
       if (!SALES_HEADING.test(inner.replace(/<[^>]+>/g, ''))) return m;
@@ -86,5 +94,5 @@ export function neutralHtml(html: string): string {
     .map((part) => (part.startsWith('<') ? part : neutralText(part)))
     .join('')
     .replace(/<(p|li)>\s*(?:<(strong|em)>\s*<\/\2>)?\s*<\/\1>/g, '');
-  return addBestNote(html, cleaned);
+  return placeBestNote(html, cleaned);
 }
