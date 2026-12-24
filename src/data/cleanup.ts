@@ -1,3 +1,4 @@
+import { neutralHtml } from './neutral';
 import overrides from './overrides.json';
 import type { Item } from './content';
 
@@ -30,6 +31,11 @@ function cleanHtml(html: string, title: string) {
   );
 }
 
+// Internal links that quote a retitled page's old heading get the new one.
+const retitleLinks = (html: string) =>
+  html.replace(/(<a\b[^>]*href="(?:https:\/\/criminaladvocate\.in)?(\/[^"#?]*\/)"[^>]*>)([^<]*)(<\/a>)/g, (m, open, path, text, close) =>
+    META[path] && PROMO.test(text) ? open + META[path].title + close : m);
+
 export function cleanup(item: Item): Item {
   const o = META[item.path];
   const title = o?.title ?? item.title;
@@ -38,7 +44,7 @@ export function cleanup(item: Item): Item {
     title,
     seoTitle: o ? '' : item.seoTitle,
     description: o?.description ?? item.description,
-    html: cleanHtml(item.html, title),
+    html: neutralHtml(retitleLinks(cleanHtml(item.html, title))),
     image: item.image && PROMO.test(item.image.alt) ? { ...item.image, alt: title } : item.image,
     tags: item.tags?.filter((t) => !PROMO.test(t)),
   };
