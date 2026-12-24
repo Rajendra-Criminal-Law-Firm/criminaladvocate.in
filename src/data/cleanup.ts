@@ -1,4 +1,5 @@
 import { neutralHtml } from './neutral';
+import lineEdits from './line-edits.json';
 import overrides from './overrides.json';
 import type { Item } from './content';
 
@@ -36,6 +37,11 @@ const retitleLinks = (html: string) =>
   html.replace(/(<a\b[^>]*href="(?:https:\/\/criminaladvocate\.in)?(\/[^"#?]*\/)(?:\?[^"]*)?"[^>]*>)([^<]*)(<\/a>)/g, (m, open, path, text, close) =>
     META[path] && PROMO.test(text) ? open + META[path].title + close : m);
 
+// Hand-written rewrites for the few lines the word rules cannot reach.
+function editLines(path: string, html: string) {
+  return ((lineEdits as unknown as Record<string, [string, string][]>)[path] ?? []).reduce((h, [from, to]) => h.split(from).join(to), html);
+}
+
 export function cleanup(item: Item): Item {
   const o = META[item.path];
   const title = o?.title ?? item.title;
@@ -44,7 +50,7 @@ export function cleanup(item: Item): Item {
     title,
     seoTitle: o ? '' : item.seoTitle,
     description: o?.description ?? item.description,
-    html: neutralHtml(retitleLinks(cleanHtml(item.html, title))),
+    html: editLines(item.path, neutralHtml(retitleLinks(cleanHtml(item.html, title)))),
     image: item.image && PROMO.test(item.image.alt) ? { ...item.image, alt: title } : item.image,
     tags: item.tags?.filter((t) => !PROMO.test(t)),
   };
