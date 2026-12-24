@@ -51,38 +51,70 @@ function dropClaimSections(html: string): string {
   return out + html.slice(from);
 }
 
-// Where a page first called a lawyer "best", it asks the reader's question and answers it instead (once per page).
-const BEST_LINE = /\bbest\b(?:[\s\u00a0-]+(?:criminal|bail|defen[cs]e|divorce|family|cheque|bounce|case|legal|rated))*[\s\u00a0-]+(?:lawyers?|advocates?|attorneys?|law firm)/i;
-const MARK = /@@BEST(H[2-6])?@@/;
+// Sentences and headings that called a lawyer "best" become a reader's question with an answer. The wording varies,
+// and a page carries at most five, one of each so it does not read as keyword stuffing; further ones are neutralised as usual.
+const BEST_LINE = /\b(?:best|top|leading)\b(?:[\s\u00a0-]+(?:criminal|bail|defen[cs]e|divorce|family|cheque|bounce|case|legal|rated|ranking|ranked|prominent|senior))*[\s\u00a0-]+(?:lawyers?|advocates?|attorneys?|law firms?|legal (?:services?|support|representation|guidance|consultants?))\b/i;
+const MAX_QUESTIONS = 5;
 
-function markBestLine(html: string): string {
-  const block = [...html.matchAll(/<(h[2-6]|p)\b[^>]*>[\s\S]*?<\/\1>/g)].find((m) => BEST_LINE.test(m[0].replace(/<[^>]+>/g, ' ')));
-  if (!block) return html;
-  const heading = block[1] !== 'p';
-  const after = block.index! + (heading ? block[0].length : 0);
-  return html.slice(0, block.index) + (heading ? `@@BEST${block[1].toUpperCase()}@@` : '@@BEST@@') + html.slice(after);
-}
+const VARIANTS: { q: (k: string) => string; a: string }[] = [
+  { q: (k) => `Are you searching for the best ${k} lawyer in Chennai?`,
+    a: 'No advocate can declare that they are the best, as per Bar Council of India norms.' },
+  { q: (k) => `Do people search for “the best ${k} lawyers” in Chennai?`,
+    a: 'Many do, but no advocate will declare that they are the best, since the Bar Council of India does not allow it.' },
+  { q: (k) => `Who is the best ${k} lawyer for a case like this?`,
+    a: 'No one can claim that title, because Bar Council of India rules do not permit it. Check enrolment, familiarity with the court and the terms of engagement instead.' },
+  { q: () => 'Can a law firm say that it is the best?',
+    a: 'No. Bar Council of India rules do not allow an advocate or a firm to make such a claim.' },
+  { q: (k) => `Looking online for the best ${k} advocate?`,
+    a: 'Search results are not a certificate of merit. Under Bar Council of India rules, no advocate may call themselves the best.' },
+];
 
-function placeBestNote(source: string, cleaned: string): string {
-  if (!BEST_LINE.test(source.replace(/<[^>]+>/g, ' '))) return cleaned;
-  const kind = /\bbest\b[\s\u00a0-]+(divorce|family)\b/i.exec(source)?.[1].toLowerCase() ?? 'criminal';
-  const question = `Are you searching for the best ${kind} lawyer in Chennai?`;
-  const answer =
-    '<p>No advocate can declare that they are the best, as per Bar Council of India norms. ' +
-    'Check that the advocate is enrolled with a Bar Council, handles your type of matter and court, and explains the terms of engagement clearly.</p>';
-  const note = (level?: string) => {
-    const tag = level?.toLowerCase();
-    return (tag ? `<${tag}>${question}</${tag}>` : `<p><strong>${question}</strong></p>`) + answer;
+const plain = (h: string) => h.replace(/<[^>]+>/g, ' ');
+
+function askInstead(html: string, kept: string[]): string {
+  const kind = /\bbest\b[\s\u00a0-]+(divorce|family)\b/i.exec(html)?.[1].toLowerCase() ?? 'criminal';
+  // different pages start at a different variant
+  let next = html.length % VARIANTS.length;
+  let used = 0;
+  const take = () => {
+    used++;
+    const v = VARIANTS[next++ % VARIANTS.length];
+    const mark = (text: string) => `@@Q${kept.push(text) - 1}@@`;
+    return { q: mark(v.q(kind)), a: v.a };
   };
-  const found = MARK.exec(cleaned);
-  // the marked block can sit inside a removed claims section; then the note closes the article
-  return found ? cleaned.replace(MARK, note(found[1])) : cleaned + note();
+  const inline = () => { const v = take(); return `<strong>${v.q}</strong> ${v.a}`; };
+
+  return html.replace(/<(h[2-6]|p|li|div|figcaption|cite|td)\b([^>]*)>((?:(?!<(?:h[2-6]|p|li|ul|ol|div|table)\b)[\s\S])*?)<\/\1>/g, (block, tag: string, attrs: string, inner: string) => {
+    if (used >= MAX_QUESTIONS || !BEST_LINE.test(plain(inner))) return block;
+    if (tag[0] === 'h') {
+      const v = take();
+      return `<${tag}${attrs}>${v.q}</${tag}><p>${v.a}</p>`;
+    }
+    // whole sentences only, so a question never lands in the middle of a phrase. A sentence is replaced only when
+    // the tags inside it open and close within it; formatting and links elsewhere in the block are kept.
+    const balanced = (s: string) =>
+      ['a', 'strong', 'em', 'b', 'i', 'span', 'u', 'mark'].every(
+        (t) => (s.match(new RegExp(`<${t}\\b`, 'gi'))?.length ?? 0) === (s.match(new RegExp(`</${t}>`, 'gi'))?.length ?? 0),
+      );
+    let changed = false;
+    const out = inner
+      .split(/((?<=[.?!]["”]?(?:<\/(?:a|strong|em|b|i|span)>)?)\s+(?![^<>]*>))/)
+      .map((s) => {
+        if (used >= MAX_QUESTIONS || !BEST_LINE.test(plain(s).replace(/\s+/g, ' ')) || !balanced(s)) return s;
+        changed = true;
+        return inline();
+      })
+      .join('');
+    if (!changed) return block;
+    return `<${tag}${attrs}>${out}</${tag}>`;
+  });
 }
 
 /** Applies the rules to text only (never to tags or URLs). Sales headings become a neutral question. */
 export function neutralHtml(html: string): string {
   let used = false;
-  const cleaned = dropClaimSections(markBestLine(html))
+  const kept: string[] = [];
+  const cleaned = askInstead(dropClaimSections(html.replace(/&nbsp;|\u00a0/g, ' ')), kept)
     .replace(/@? ?\b\d{2}% Success\b/gi, '')
     .replace(/<(h[2-6])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag: string, attrs: string, inner: string) => {
       if (!SALES_HEADING.test(inner.replace(/<[^>]+>/g, ''))) return m;
@@ -94,5 +126,5 @@ export function neutralHtml(html: string): string {
     .map((part) => (part.startsWith('<') ? part : neutralText(part)))
     .join('')
     .replace(/<(p|li)>\s*(?:<(strong|em)>\s*<\/\2>)?\s*<\/\1>/g, '');
-  return placeBestNote(html, cleaned);
+  return cleaned.replace(/@@Q(\d+)@@/g, (_m, i) => kept[Number(i)]);
 }
