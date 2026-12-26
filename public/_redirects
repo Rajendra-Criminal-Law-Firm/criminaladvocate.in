@@ -2,14 +2,8 @@
 # Retired pages
 /best-law-firm/ /best-criminal-advocates-chennai/ 301
 # Old /blog/<slug> links. Single segments only, so /blog/ and /blog/page/N/ are served as pages.
-/blog/news/* /news/:splat 301
-/blog/attorneys-chennai/* /attorneys-chennai/:splat 301
-/blog/attorneys-lawyers-chennai/* /attorneys-lawyers-chennai/:splat 301
-/blog/:slug /:slug/ 301
-/blog/:slug/ /:slug/ 301
 /practice /legal-services/ 301
 /practice/ /legal-services/ 301
-/practice/* /legal-services/ 301
 
 # Root-level category stubs -> real category URLs
 /animal-abuse /attorneys-lawyers-chennai/animal-abuse/ 301
@@ -41,10 +35,6 @@
 /enforcement-of-maintenance-orders-bnss-what-changed-from-crpc/ /enforcement-of-maintenance-orders-under-bnss-what-changed-from-crpc/ 301
 
 # Old WordPress category pagination (/page/2/ ...): category pages now list every article on one page
-/attorneys-lawyers-chennai/:a/:b/page/:n /attorneys-lawyers-chennai/:a/:b/ 301
-/attorneys-lawyers-chennai/:a/page/:n /attorneys-lawyers-chennai/:a/ 301
-/attorneys-lawyers-chennai/:a/:b/page/:n/ /attorneys-lawyers-chennai/:a/:b/ 301
-/attorneys-lawyers-chennai/:a/page/:n/ /attorneys-lawyers-chennai/:a/ 301
 
 # Old WordPress tag archives (9,296 URLs). Tags with search traffic are redirected to the matching post or kept as topic pages (generated below); the rest return 404 on purpose, because a redirect to an unrelated page would be treated as a soft 404. A catch-all rule here would also override the static topic pages, since redirects run before assets.
 /attorneys-lawyers-chennai /legal-services/ 301
@@ -367,7 +357,7 @@
 /attorneys-chennai/best-rated-lawyers-for-498a-dowry-harassment-case/ /498a-dowry-harassment-cases/ 301
 /attorneys-chennai/best-law-firms-for-fir-quash-chennai/ /fir-quash-how-to-hire-the-best-criminal-lawyer/ 301
 /attorneys-chennai/economic-offences-wing-chennai/ /tnpid-cases/ 301
-/attorneys-chennai/senior-criminal-advocates/ /best-law-firm/ 301
+/attorneys-chennai/senior-criminal-advocates/ /best-criminal-advocates-chennai/ 301
 /attorneys-chennai/what-legal-remedies-are-available-after-a-pocso-conviction/ /pocso-defence-what-most-parents-dont-know-until-its-too-late/ 301
 /attorneys-chennai/how-can-i-clear-my-name-after-a-false-accusation-of-treason/ /upholding-loyalty-defense-against-treason-allegations/ 301
 /attorneys-chennai/legal-aid-for-victims/ /fast-track-courts-for-rape-and-pocso-what-the-accused-and-victims-must-know/ 301
@@ -739,7 +729,7 @@
 /attorneys-chennai/how-does-the-law-define-negligent-homicide/ /facing-homicide-murder-charges-in-india-heres-what-you-need-to-know/ 301
 /attorneys-chennai/what-is-a-special-leave-petition/ /how-to-file-a-special-leave-petition-slp-in-the-supreme-court-step-by-step-guide/ 301
 /attorneys-chennai/how-do-i-complain-about-harassment-by-railway-staff/ /how-to-lodge-a-complaint-about-indian-railway-officers/ 301
-/attorneys-chennai/reliable-criminal-lawyer-in-chennai/ /best-law-firm/ 301
+/attorneys-chennai/reliable-criminal-lawyer-in-chennai/ /best-criminal-advocates-chennai/ 301
 /attorneys-chennai/how-to-ensure-tax-compliance-under-the-indian-income-tax-act/ /demystifying-civil-and-criminal-sanctions-indian-income-tax-act-explained/ 301
 /attorneys-chennai/human-trafficking-meaning-in-tamil/ /human-trafficking/ 301
 /attorneys-chennai/f4-thousand-lights-police-station/ /criminal-complaints-choosing-the-right-criminal-lawyer-in-chennai/ 301
@@ -804,7 +794,7 @@
 /attorneys-chennai/d2-annasalai-police-station/ /criminal-complaints-choosing-the-right-criminal-lawyer-in-chennai/ 301
 /attorneys-chennai/what-are-the-types-of-stay-orders-issued-by-sc/ /supreme-court-stays-when-and-how-to-get-one-for-ongoing-cases/ 301
 /attorneys-chennai/how-do-i-report-unethical-behavior-by-a-government-official/ /reporting-misconduct-complaint-process-for-central-government-officials/ 301
-/attorneys-chennai/top-cyber-crime-lawyers/ /best-law-firm/ 301
+/attorneys-chennai/top-cyber-crime-lawyers/ /best-criminal-advocates-chennai/ 301
 /attorneys-chennai/understanding-first-degree-murder-charges/ /facing-homicide-murder-charges-in-india-heres-what-you-need-to-know/ 301
 /attorneys-chennai/what-are-the-penalties-for-first-degree-murder/ /defending-your-rights-expert-legal-counsel-for-homicide-and-murder-cases/ 301
 /attorneys-chennai/what-are-the-penalties-for-witness-tampering/ /protecting-witnesses-advocacy-for-witness-tampering-cases/ 301
@@ -888,7 +878,7 @@
 /attorneys-chennai/quashing-criminal-proceedings-crpc/ /quash-criminal-case/ 301
 /attorneys-chennai/what-is-the-procedure-for-complaining-about-income-tax-officers/ /how-to-register-a-grievance-against-income-tax-department-officers/ 301
 /attorneys-chennai/what-are-the-penalties-for-vehicular-manslaughter/ /road-safety-matters-defense-against-vehicular-manslaughter-charges/ 301
-/attorneys-chennai/leading-cyber-crime-lawyers/ /best-law-firm/ 301
+/attorneys-chennai/leading-cyber-crime-lawyers/ /best-criminal-advocates-chennai/ 301
 /attorneys-chennai/can-i-get-arrested-for-public-intoxication/ /justice-behind-bars-advocacy-for-public-intoxication-defense/ 301
 /attorneys-chennai/best-legal-defense-for-white-collar-crimes/ /protecting-professionals-legal-counsel-for-white-collar-crime-allegations/ 301
 /attorneys-chennai/hiring-criminal-defense-lawyers/ /illegal-abortion-cases/ 301
@@ -983,7 +973,7 @@
 /attorneys-chennai/what-does-a-divorce-lawyer-do/ /the-ultimate-guide-to-finding-the-best-divorce-lawyers-near-you/ 301
 /attorneys-chennai/legal-representation-fees-for-immigration-criminal-charges/ /immigration-justice-advocacy-for-immigration-offense-cases/ 301
 /attorneys-chennai/what-is-article-142-of-indian-constitution/ /curative-petition-in-supreme-court-last-hope-after-dismissal-of-review/ 301
-/attorneys-chennai/no-1-legal-services/ /best-law-firm/ 301
+/attorneys-chennai/no-1-legal-services/ /best-criminal-advocates-chennai/ 301
 /attorneys-chennai/what-documents-are-required-to-file-a-quashing-petition-in-chennai/ /quashing-of-fir-in-chennai-a-guide-to-section-482-crpc/ 301
 /attorneys-chennai/what-is-probation/ /standing-firm-defense-against-interference-with-police-charges/ 301
 /attorneys-chennai/process-for-suing-government-officer-india/ /how-to-file-a-complaint-against-state-government-officers/ 301
@@ -1008,4 +998,16 @@
 /attorneys-chennai/prevention-of-money-laundering-act-2002/ /corporate-crimes/ 301
 /attorneys-chennai/offences-against-the-government/ /bail-services/ 301
 # END generated tag redirects
+
+# Keep wildcard and placeholder rules last: every rule after the first one counts toward Cloudflare's limit of 100.
+/blog/news/* /news/:splat 301
+/blog/attorneys-chennai/* /attorneys-chennai/:splat 301
+/blog/attorneys-lawyers-chennai/* /attorneys-lawyers-chennai/:splat 301
+/blog/:slug /:slug/ 301
+/blog/:slug/ /:slug/ 301
+/practice/* /legal-services/ 301
+/attorneys-lawyers-chennai/:a/:b/page/:n /attorneys-lawyers-chennai/:a/:b/ 301
+/attorneys-lawyers-chennai/:a/page/:n /attorneys-lawyers-chennai/:a/ 301
+/attorneys-lawyers-chennai/:a/:b/page/:n/ /attorneys-lawyers-chennai/:a/:b/ 301
+/attorneys-lawyers-chennai/:a/page/:n/ /attorneys-lawyers-chennai/:a/ 301
 /author/* / 301
