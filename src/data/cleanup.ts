@@ -21,6 +21,13 @@ function cleanHtml(html: string, title: string) {
       .replace(/<h6[^>]*>\s*(?:I Need a Quote|What Are the Payment Methods|How to Choose the Right Lawyer office)[\s\S]*?(?=<h6)/g, '')
       .replace(/under Section 438 of the 1973 Code of Criminal Procedure\.\s*(?=Anticipatory bail may be granted)/g,
         'under Section 482 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (formerly Section 438 of the Code of Criminal Procedure, 1973). ')
+      // self-promotional passages: a sign-off section, its FAQ entry, and claims about results
+      .replace(/<h3[^>]*>\s*Rajendra Criminal Law Firm: Your Expert in Criminal Defense[\s\S]*?(?=<h3[^>]*>\s*Frequently Asked Questions)/, '')
+      .replace(/<p[^>]*>(?:\s*<strong>)*\s*5\. How can Rajendra Criminal Law Firm assist with a Curative Petition\?[\s\S]*?<\/p>\s*<p>[\s\S]*?<\/p>/, '')
+      .replace(/\s*Rajendra Criminal Law Firm specializes in navigating these ultimate legal frontiers\.[\s\S]*?(?=<\/p>)/, '')
+      .replace(/\s*Rajendra Criminal Law Firm handles this complex area\.[\s\S]*?when all other hopes seem lost\./, '')
+      .replace(/Our firm, Rajendra Criminal Law Firm, possesses extensive experience securing this relief\.[\s\S]*?(?=<\/p>)/,
+        'An application should set out the facts, the apprehension of arrest and the grounds for relief. Whether relief is granted depends on the court and the facts of each case.')
       // the other firm's sites, name and mail addresses
       .replace(new RegExp(`<li>(?:(?!<\\/li>)[\\s\\S])*?href="${OTHER_SITES}(?:(?!<\\/li>)[\\s\\S])*<\\/li>`, 'gi'), '')
       .replace(new RegExp(`<a\\b[^>]*href="${OTHER_SITES}[^"]*"[^>]*>([\\s\\S]*?)<\\/a>`, 'gi'), '$1')
@@ -52,6 +59,6 @@ export function cleanup(item: Item): Item {
     description: o?.description ?? item.description,
     html: editLines(item.path, neutralHtml(retitleLinks(cleanHtml(item.html, title)))),
     image: item.image && PROMO.test(item.image.alt) ? { ...item.image, alt: title } : item.image,
-    tags: item.tags?.filter((t) => !PROMO.test(t)),
+    tags: item.tags?.filter((t) => !PROMO.test(t) && !/24\/7|payment plans/i.test(t)),
   };
 }
