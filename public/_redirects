@@ -2,14 +2,8 @@
 # Retired pages
 /best-law-firm/ /best-criminal-advocates-chennai/ 301
 # Old /blog/<slug> links. Single segments only, so /blog/ and /blog/page/N/ are served as pages.
-/blog/news/* /news/:splat 301
-/blog/attorneys-chennai/* /attorneys-chennai/:splat 301
-/blog/attorneys-lawyers-chennai/* /attorneys-lawyers-chennai/:splat 301
-/blog/:slug /:slug/ 301
-/blog/:slug/ /:slug/ 301
 /practice /legal-services/ 301
 /practice/ /legal-services/ 301
-/practice/* /legal-services/ 301
 
 # Root-level category stubs -> real category URLs
 /animal-abuse /attorneys-lawyers-chennai/animal-abuse/ 301
@@ -41,10 +35,6 @@
 /enforcement-of-maintenance-orders-bnss-what-changed-from-crpc/ /enforcement-of-maintenance-orders-under-bnss-what-changed-from-crpc/ 301
 
 # Old WordPress category pagination (/page/2/ ...): category pages now list every article on one page
-/attorneys-lawyers-chennai/:a/:b/page/:n /attorneys-lawyers-chennai/:a/:b/ 301
-/attorneys-lawyers-chennai/:a/page/:n /attorneys-lawyers-chennai/:a/ 301
-/attorneys-lawyers-chennai/:a/:b/page/:n/ /attorneys-lawyers-chennai/:a/:b/ 301
-/attorneys-lawyers-chennai/:a/page/:n/ /attorneys-lawyers-chennai/:a/ 301
 
 # Old WordPress tag archives (9,296 URLs). Tags with search traffic are redirected to the matching post or kept as topic pages (generated below); the rest return 404 on purpose, because a redirect to an unrelated page would be treated as a soft 404. A catch-all rule here would also override the static topic pages, since redirects run before assets.
 /attorneys-lawyers-chennai /legal-services/ 301
@@ -1008,4 +998,16 @@
 /attorneys-chennai/prevention-of-money-laundering-act-2002/ /corporate-crimes/ 301
 /attorneys-chennai/offences-against-the-government/ /bail-services/ 301
 # END generated tag redirects
+
+# Keep wildcard and placeholder rules last: every rule after the first one counts toward Cloudflare's limit of 100.
+/blog/news/* /news/:splat 301
+/blog/attorneys-chennai/* /attorneys-chennai/:splat 301
+/blog/attorneys-lawyers-chennai/* /attorneys-lawyers-chennai/:splat 301
+/blog/:slug /:slug/ 301
+/blog/:slug/ /:slug/ 301
+/practice/* /legal-services/ 301
+/attorneys-lawyers-chennai/:a/:b/page/:n /attorneys-lawyers-chennai/:a/:b/ 301
+/attorneys-lawyers-chennai/:a/page/:n /attorneys-lawyers-chennai/:a/ 301
+/attorneys-lawyers-chennai/:a/:b/page/:n/ /attorneys-lawyers-chennai/:a/:b/ 301
+/attorneys-lawyers-chennai/:a/page/:n/ /attorneys-lawyers-chennai/:a/ 301
 /author/* / 301
