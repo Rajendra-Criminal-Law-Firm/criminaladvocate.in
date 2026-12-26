@@ -19,7 +19,7 @@ export const SITE = {
     country: 'IN',
   },
   highCourtOffice:
-    'Andhra Insurance Building, 3rd Floor, Door No. 14, 156 (New 323), Thambu Chetty Street, Chennai 600001',
+    'Andhra Insurance Building, 2nd Floor, Law Chamber 14, 156 (New 323), Thambu Chetty Street, Chennai 600001',
   geo: { lat: 13.0801065, lng: 80.1706755 },
   hours: ['Mon–Sat: 9.30 am – 7.30 pm', 'Sun: 10.00 am – 1.00 pm', 'By appointment only'],
   logo: '/logo.webp',
