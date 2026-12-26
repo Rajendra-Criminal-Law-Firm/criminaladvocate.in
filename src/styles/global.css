@@ -145,3 +145,7 @@ body {
 .prose-legal figure img { box-shadow: 0 8px 22px rgba(11,31,58,.12); }
 .prose-legal figcaption { font-size: .85rem; text-align: center; color: #4b5563; margin-top: .5rem; }
 .prose-legal tbody th { width: 34%; }
+
+/* Keep keyboard focus clear of the sticky header and fixed bars. */
+:is(main,footer) :is(a,button,summary,input,select,textarea,[tabindex]) { scroll-margin-top: 8rem; scroll-margin-bottom: 1rem; }
+@media (max-width: 40rem) { :is(main,footer) :is(a,button,summary,input,select,textarea,[tabindex]) { scroll-margin-top: 8rem; scroll-margin-bottom: 1rem; } }
