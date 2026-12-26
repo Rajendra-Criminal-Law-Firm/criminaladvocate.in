@@ -137,3 +137,11 @@ body {
 .prose-legal details > div, .prose-legal details > p { padding: .25rem 1.1rem 1.1rem; }
 .prose-legal details > div > * + * { margin-top: .8rem; }
 .prose-legal summary strong { font-weight: 700; }
+
+/* ---------- news reports ---------- */
+.prose-legal .takeaways { background: #fff; border: 1px solid rgba(212,175,55,.7); border-left: 6px solid var(--gold); border-radius: 6px; padding: 1.1rem 1.4rem; }
+.prose-legal .takeaways ul { margin-top: .6rem; }
+.prose-legal figure { margin-block: 2rem; }
+.prose-legal figure img { box-shadow: 0 8px 22px rgba(11,31,58,.12); }
+.prose-legal figcaption { font-size: .85rem; text-align: center; color: #4b5563; margin-top: .5rem; }
+.prose-legal tbody th { width: 34%; }
