@@ -16,7 +16,7 @@ const EMAIL = 'criminaladvocate.in@gmail.com';
 function cleanHtml(html: string, title: string) {
   return (
     html
-      // promotional sign-off blocks ("call us 24/7", "free consultation") at the end of a page
+      // promotional sign-off blocks ("call us", "free consultation") at the end of a page
       .replace(/<h5>\s*Qualified Legal Attorneys[\s\S]*Get Your First Consultation FREE![\s\S]*$/i, '')
       // FAQ entries about fees and payment modes, and the old anticipatory bail provision
       .replace(/<h6[^>]*>\s*(?:I Need a Quote|What Are the Payment Methods|How to Choose the Right Lawyer office)[\s\S]*?(?=<h6)/g, '')
