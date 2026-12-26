@@ -54,6 +54,7 @@ const nav = [
   { href: '/legal-services/', label: 'Practice Areas', mega: true },
   { href: '/attorneys-lawyers-chennai/bail/', label: 'Bail' },
   { href: '/faq/', label: 'FAQ' },
+  { href: '/blog/', label: 'Blog' },
   { href: '/news/', label: 'News' },
   { href: '/contact/', label: 'Contact' },
 ];
@@ -120,7 +121,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
             </span>
           </a>
 
-          <nav class="hidden lg:block" aria-label="Primary">
+          <nav class="hidden xl:block" aria-label="Primary">
             <ul class="flex items-center gap-1">
               {nav.map((n) => (
                 <li class:list={['relative', n.mega && 'group']}>
@@ -148,14 +149,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
           <div class="flex items-center gap-2">
             <a href={`tel:${SITE.phoneTel}`} class="hidden sm:inline-flex bg-crimson hover:bg-[#7e1526] text-white text-sm font-semibold px-5 py-2.5 rounded-sm transition">Call now</a>
-            <button id="menu-btn" type="button" class="lg:hidden p-2 text-navy" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+            <button id="menu-btn" type="button" class="xl:hidden p-2 text-navy" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
             </button>
           </div>
         </div>
       </div>
 
-      <nav id="mobile-menu" class="lg:hidden hidden bg-white border-b border-navy/10 max-h-[calc(100vh-110px)] overflow-y-auto" aria-label="Mobile">
+      <nav id="mobile-menu" class="xl:hidden hidden bg-white border-b border-navy/10 max-h-[calc(100vh-110px)] overflow-y-auto" aria-label="Mobile">
         <ul class="px-4 py-3 divide-y divide-navy/10">
           {nav.map((n) => (
             <li><a href={n.href} class="block py-3 text-navy font-medium">{n.label}</a></li>
