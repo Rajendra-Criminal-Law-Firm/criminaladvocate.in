@@ -25,7 +25,7 @@ function cleanHtml(html: string, title: string) {
       .replace(/<h3[^>]*>\s*Rajendra Criminal Law Firm: Your Expert in Criminal Defense[\s\S]*?(?=<h3[^>]*>\s*Frequently Asked Questions)/, '')
       .replace(/<p[^>]*>(?:\s*<strong>)*\s*5\. How can Rajendra Criminal Law Firm assist with a Curative Petition\?[\s\S]*?<\/p>\s*<p>[\s\S]*?<\/p>/, '')
       .replace(/\s*Rajendra Criminal Law Firm specializes in navigating these ultimate legal frontiers\.[\s\S]*?(?=<\/p>)/, '')
-      .replace(/\s*Rajendra Criminal Law Firm handles this complex area\.[\s\S]*?when all other hopes seem lost\./, '')
+      .replace(/\s*Rajendra Criminal Law Firm (?:specializes in|handles) this complex area\.[\s\S]*?when all other hopes seem lost\./, '')
       .replace(/Our firm, Rajendra Criminal Law Firm, possesses extensive experience securing this relief\.[\s\S]*?(?=<\/p>)/,
         'An application should set out the facts, the apprehension of arrest and the grounds for relief. Whether relief is granted depends on the court and the facts of each case.')
       // the other firm's sites, name and mail addresses
