@@ -145,3 +145,6 @@ body {
 .prose-legal figure img { box-shadow: 0 8px 22px rgba(11,31,58,.12); }
 .prose-legal figcaption { font-size: .85rem; text-align: center; color: #4b5563; margin-top: .5rem; }
 .prose-legal tbody th { width: 34%; }
+
+/* Keyboard focus and in-page links: keep the focused item clear of the sticky header and the bottom notice bar */
+html { scroll-padding-top: 140px; scroll-padding-bottom: 5rem; }
