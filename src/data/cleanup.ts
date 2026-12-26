@@ -1,4 +1,5 @@
 import { neutralHtml } from './neutral';
+import { dropSelfPraise, neutralSummary } from './selfpraise';
 import lineEdits from './line-edits.json';
 import overrides from './overrides.json';
 import type { Item } from './content';
@@ -33,7 +34,7 @@ function cleanHtml(html: string, title: string) {
       .replace(new RegExp(`<a\\b[^>]*href="${OTHER_SITES}[^"]*"[^>]*>([\\s\\S]*?)<\\/a>`, 'gi'), '$1')
       .replace(/rajendralawoffice@gmail\.com(\s*\|\s*sarav@lawyerchennai\.com)?/gi, EMAIL)
       .replace(/sarav@lawyerchennai\.com/gi, EMAIL)
-      .replace(/Rajendra Law Office(?: LLP)?(?: Panel)?/g, 'Rajendra Criminal Law Firm')
+      .replace(/Rajendra Law (?:Office|Firm)(?: LLP)?(?: Panel)?/g, 'Rajendra Criminal Law Firm')
       .replace(/href="\/best-law-firm\/"/g, 'href="/best-criminal-advocates-chennai/"')
       .replace(/alt="([^"]*)"/g, (m, alt: string) => (PROMO.test(alt) ? `alt="${title.replace(/"/g, '&quot;')}"` : m))
   );
@@ -56,8 +57,8 @@ export function cleanup(item: Item): Item {
     ...item,
     title,
     seoTitle: o ? '' : item.seoTitle,
-    description: o?.description ?? item.description,
-    html: editLines(item.path, neutralHtml(retitleLinks(cleanHtml(item.html, title)))),
+    description: neutralSummary(o?.description ?? item.description ?? ''),
+    html: dropSelfPraise(editLines(item.path, neutralHtml(retitleLinks(cleanHtml(item.html, title))))),
     image: item.image && PROMO.test(item.image.alt) ? { ...item.image, alt: title } : item.image,
     tags: item.tags?.filter((t) => !PROMO.test(t) && !/24\/7|payment plans/i.test(t)),
   };
