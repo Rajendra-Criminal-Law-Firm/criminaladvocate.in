@@ -1,8 +1,12 @@
 # Cloudflare Pages redirects. Old hand-built URLs from the earlier Astro draft -> live WordPress structure.
 # Retired pages
-/blog/ / 301
 /best-law-firm/ /best-criminal-advocates-chennai/ 301
-/blog/* /:splat 301
+# Old /blog/<slug> links. Single segments only, so /blog/ and /blog/page/N/ are served as pages.
+/blog/news/* /news/:splat 301
+/blog/attorneys-chennai/* /attorneys-chennai/:splat 301
+/blog/attorneys-lawyers-chennai/* /attorneys-lawyers-chennai/:splat 301
+/blog/:slug /:slug/ 301
+/blog/:slug/ /:slug/ 301
 /practice /legal-services/ 301
 /practice/ /legal-services/ 301
 /practice/* /legal-services/ 301
