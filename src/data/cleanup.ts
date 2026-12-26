@@ -56,7 +56,7 @@ export function cleanup(item: Item): Item {
   return {
     ...item,
     title,
-    seoTitle: o ? '' : item.seoTitle,
+    seoTitle: o || /24 ?[x×/] ?7/i.test(item.seoTitle ?? '') ? '' : item.seoTitle,
     description: neutralSummary(o?.description ?? item.description ?? ''),
     html: dropSelfPraise(editLines(item.path, neutralHtml(retitleLinks(cleanHtml(item.html, title))))),
     image: item.image && PROMO.test(item.image.alt) ? { ...item.image, alt: title } : item.image,
