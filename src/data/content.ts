@@ -1,4 +1,5 @@
 import freshNews from './news.json';
+import interimCustody from './interim-custody-2027-01-01.json';
 import kheraReport from './pawan-khera-2026.json';
 import data from './content.json';
 import recreated from './recreated.json';
@@ -32,7 +33,7 @@ export const ITEMS = [kheraReport as Item, ...(data.items as Item[]), ...RECREAT
   .filter((i) => !HANDMADE.has(i.path) && !RETIRED.has(i.path))
   .map(cleanup)
   // Court reports written for this site are published as written.
-  .concat(freshNews as unknown as Item[])
+  .concat(freshNews as unknown as Item[], interimCustody as Item)
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 export const POSTS = ITEMS.filter((i) => i.type === 'post');
 export const NEWS = ITEMS.filter((i) => i.type === 'news');
